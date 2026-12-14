@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EcoTrack | Industrial Sustainability</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- LOGIN SCREEN -->
+<div id="loginScreen" class="login-screen">
+    <div class="login-card">
+        <div class="brand-mark">🌿</div>
+        <h2>EcoTrack</h2>
+        <p class="muted">Smart Industrial Sustainability Platform</p>
+
+        <label class="form-label mt-3">Email address</label>
+        <input type="email" id="loginEmail" class="form-control" value="admin@ecotrack.com">
+
+        <label class="form-label mt-3">Password</label>
+        <input type="password" id="loginPassword" class="form-control" value="admin123">
+
+        <button class="btn btn-eco w-100 mt-4" onclick="login()">
+            Login to Dashboard
+        </button>
+
+        <small class="muted d-block text-center mt-3">
+            Demo: admin@ecotrack.com / admin123
+        </small>
+        <p id="loginError" class="text-danger small mt-2"></p>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" class="app-layout" style="display:none;">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">🌿</span>
+            <span>EcoTrack</span>
+        </div>
+
+        <p class="sidebar-caption">INDUSTRIAL SUSTAINABILITY</p>
+
+        <div class="nav-group">
+            <p class="nav-heading">WORKSPACE</p>
+
+            <a class="nav-link active" data-page="dashboard">
+                <i class="bi bi-grid-1x2"></i> Dashboard
+            </a>
+
+            <a class="nav-link" data-page="portfolio">
+                <i class="bi bi-building"></i> Factory Portfolio
+            </a>
+
+            <a class="nav-link" data-page="energy">
+                <i class="bi bi-lightning-charge"></i> Energy Monitoring
+            </a>
+
+            <a class="nav-link" data-page="water">
+                <i class="bi bi-droplet"></i> Water Monitoring
+            </a>
+
+            <a class="nav-link" data-page="waste">
+                <i class="bi bi-recycle"></i> Waste Management
+            </a>
+
+            <a class="nav-link" data-page="wastewater">
+                <i class="bi bi-moisture"></i> Wastewater Quality
+            </a>
+
+            <a class="nav-link" data-page="analytics">
+                <i class="bi bi-bar-chart-line"></i> Analytics & Reports
+            </a>
+
+            <a class="nav-link" data-page="network">
+                <i class="bi bi-people"></i> Industry Network
+            </a>
+        </div>
+
+        <div class="nav-group">
+            <p class="nav-heading">PREFERENCES</p>
+            <a class="nav-link" data-page="settings">
+                <i class="bi bi-gear"></i> Settings
+            </a>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="profile-mini">
+                <div class="avatar">GW</div>
+                <div>
+                    <strong>GreenWeave</strong>
+                    <small>Factory Admin</small>
+                </div>
+            </div>
+            <button class="logout-btn" onclick="logout()">
+                <i class="bi bi-box-arrow-left"></i> Logout
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h6 id="breadcrumb">Workspace / Dashboard</h6>
+                <small>Welcome back, GreenWeave Industries</small>
+            </div>
+
+            <div class="topbar-right">
+                <span class="status-pill">
+                    <span class="status-dot"></span> Demo Environment
+                </span>
+                <div class="avatar">GW</div>
+            </div>
+        </header>
+
+        <div id="pageContent" class="page-content"></div>
+
+        <footer class="footer">
+            © 2026 EcoTrack · Monitor Resources. Minimise Waste. Maximise Sustainability.
+        </footer>
+    </main>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Project JavaScript -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>
